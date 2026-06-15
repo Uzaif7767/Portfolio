@@ -6,10 +6,20 @@ import { motion } from "framer-motion";
 import { Terminal, Github, Linkedin, Mail, FileText } from "lucide-react";
 
 export default function Footer() {
+  const handleResumeClick = () => {
+    fetch("/resume.pdf", { method: "HEAD" }).then((res) => {
+      if (!res.ok) {
+        console.warn("Resume file (public/resume.pdf) is missing. Please ensure it is uploaded to the public directory.");
+      }
+    }).catch(() => {
+      console.warn("Resume file (public/resume.pdf) check failed.");
+    });
+  };
+
   const socialLinks = [
-    { icon: <Github className="h-4.5 w-4.5" />, href: "https://github.com", label: "GitHub" },
-    { icon: <Linkedin className="h-4.5 w-4.5" />, href: "https://linkedin.com", label: "LinkedIn" },
-    { icon: <Mail className="h-4.5 w-4.5" />, href: "mailto:uzaif.siddiqui@example.com", label: "Email" },
+    { icon: <Github className="h-4.5 w-4.5" />, href: "https://github.com/Uzaif7767", label: "GitHub" },
+    { icon: <Linkedin className="h-4.5 w-4.5" />, href: "https://www.linkedin.com/in/uzaif-siddiqui/", label: "LinkedIn" },
+    { icon: <Mail className="h-4.5 w-4.5" />, href: "mailto:uzaifsid83@gmail.com", label: "Email" },
     { icon: <FileText className="h-4.5 w-4.5" />, href: "/resume.pdf", label: "Resume" }
   ];
 
@@ -88,6 +98,7 @@ export default function Footer() {
                   href={social.href}
                   target={social.label !== "Email" ? "_blank" : undefined}
                   rel={social.label !== "Email" ? "noopener noreferrer" : undefined}
+                  onClick={social.label === "Resume" ? handleResumeClick : undefined}
                   className="p-3 rounded-xl bg-card/15 backdrop-blur-md text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-300 border border-border/30 hover:border-primary/20 hover:scale-105 active:scale-95 shadow-sm group"
                   aria-label={social.label}
                 >

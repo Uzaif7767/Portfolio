@@ -1,8 +1,8 @@
 export const roles = [
-  "Frontend Developer",
-  "React Developer",
-  "Next.js Developer",
-  "TypeScript Developer"
+  "Frontend Engineer",
+  "React • Next.js • TypeScript",
+  "Building Production-Ready Interfaces",
+  "Creating Interactive Web Experiences"
 ];
 
 export interface ContactChannel {
@@ -15,26 +15,27 @@ export interface ContactChannel {
 export const contactChannels: ContactChannel[] = [
   { 
     label: "Email", 
-    value: "uzaif.siddiqui@example.com", 
-    href: "mailto:uzaif.siddiqui@example.com",
+    value: "uzaifsid83@gmail.com", 
+    href: "mailto:uzaifsid83@gmail.com",
     isExternal: false
   },
   { 
     label: "GitHub", 
-    value: "github.com", 
-    href: "https://github.com",
+    value: "github.com/Uzaif7767", 
+    href: "https://github.com/Uzaif7767",
     isExternal: true
   },
   { 
     label: "LinkedIn", 
-    value: "linkedin.com", 
-    href: "https://linkedin.com",
+    value: "linkedin.com/in/uzaif-siddiqui", 
+    href: "https://www.linkedin.com/in/uzaif-siddiqui/",
     isExternal: true
   },
   { 
     label: "Location", 
-    value: "Noida / Delhi NCR", 
-    href: "https://maps.google.com",
+    value: "Bengaluru, India", 
+    href: "https://maps.google.com/?q=Bengaluru,India",
     isExternal: true
   }
 ];
+

@@ -2,16 +2,33 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Sparkles, Video, Mic, Code2, ExternalLink, Github, Compass } from "lucide-react";
-import Link from "next/link";
+import { Sparkles, ExternalLink, Github } from "lucide-react";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import SectionHeading from "@/components/ui/SectionHeading";
 import TechBadge from "@/components/ui/TechBadge";
 import { projectsData } from "@/data/projects";
-
-const waveHeights = [20, 45, 60, 35, 55, 75, 40, 25, 50, 65, 30, 45, 55, 20];
+import { InteractiveDashboardPanel, AnimatedMetric, CaseStudyModal } from "./PremiumMockInterviewShowcase";
+import { InteractiveWorkspacePanel, AnimatedContentMetric, ContentCaseStudyModal } from "./PremiumContentGeneratorShowcase";
+import { InteractivePrepPilotPanel, AnimatedPrepPilotMetric, PrepPilotCaseStudyModal } from "./PremiumPrepPilotShowcase";
+import MagneticButton from "@/components/ui/MagneticButton";
 
 export default function FeaturedWork() {
+  const [isCaseStudyOpen, setIsCaseStudyOpen] = React.useState(false);
+  const [isContentCaseStudyOpen, setIsContentCaseStudyOpen] = React.useState(false);
+  const [isPrepPilotCaseStudyOpen, setIsPrepPilotCaseStudyOpen] = React.useState(false);
+
+  // Spotlight tracker for Content Case Study button
+  const caseStudyBtnRef = React.useRef<HTMLButtonElement>(null);
+  const [spotlightX, setSpotlightX] = React.useState(0);
+  const [spotlightY, setSpotlightY] = React.useState(0);
+
+  const handleSpotlightMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (!caseStudyBtnRef.current) return;
+    const rect = caseStudyBtnRef.current.getBoundingClientRect();
+    setSpotlightX(e.clientX - rect.left);
+    setSpotlightY(e.clientY - rect.top);
+  };
+
   return (
     <section 
       id="projects" 
@@ -42,81 +59,7 @@ export default function FeaturedWork() {
           >
             {/* Visual Mockup Left */}
             <div className="lg:col-span-6 flex items-center justify-center w-full">
-              <SpotlightCard className="w-full flex flex-col p-6 shadow-2xl relative">
-                <div className="flex items-center justify-between border-b border-border/30 pb-3 mb-4 select-none">
-                  <div className="flex gap-2">
-                    <div className="h-2.5 w-2.5 rounded-full bg-[#ff5f56]" />
-                    <div className="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]" />
-                    <div className="h-2.5 w-2.5 rounded-full bg-[#27c93f]" />
-                  </div>
-                  <span className="text-[11px] font-mono text-muted-foreground">mock_interview_app</span>
-                  <Video className="h-3.5 w-3.5 text-zinc-500" />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="rounded-2xl bg-black/60 border border-border/30 p-4 aspect-[4/3] flex flex-col items-center justify-center relative overflow-hidden">
-                    <div className="absolute top-2 left-2 flex items-center gap-1.5 bg-red-500/20 text-red-400 text-[9px] px-2 py-0.5 rounded-md font-mono select-none">
-                      <span className="h-1.5 w-1.5 rounded-full bg-red-500 animate-ping" />
-                      <span>REC</span>
-                    </div>
-                    
-                    <div className="relative flex items-center justify-center h-16 w-16 rounded-full bg-primary/20 text-primary border border-primary/30">
-                      <span className="font-semibold text-lg text-primary">M</span>
-                      <div className="absolute inset-0 rounded-full border border-primary/30 animate-pulse-slow" />
-                    </div>
-                    
-                    <div className="absolute bottom-3 flex items-end justify-center gap-0.5 h-8 w-2/3">
-                      {waveHeights.map((h, i) => (
-                        <div
-                          key={i}
-                          className="w-[2.5px] bg-primary/75 rounded-full animate-pulse-slow"
-                          style={{ 
-                            height: `${h}%`, 
-                            animationDuration: `${0.6 + (i % 3) * 0.2}s`,
-                            animationDelay: `${i * 0.05}s`
-                          }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col justify-between p-4 rounded-2xl bg-muted/40 border border-border/20 font-mono text-[10px] space-y-3">
-                    <div className="flex items-center gap-1.5 text-zinc-400">
-                      <Mic className="h-3 w-3 text-secondary animate-pulse" />
-                      <span>AI FEEDBACK TRACKER</span>
-                    </div>
-                    
-                    <div className="space-y-2">
-                      <div className="space-y-1">
-                        <div className="flex justify-between">
-                          <span>Clarity Index</span>
-                          <span className="text-emerald-400">94%</span>
-                        </div>
-                        <div className="h-1 bg-border rounded-full overflow-hidden">
-                          <div className="h-full bg-emerald-400" style={{ width: "94%" }} />
-                        </div>
-                      </div>
-
-                      <div className="space-y-1">
-                        <div className="flex justify-between">
-                          <span>Vocal Cadence</span>
-                          <span className="text-secondary">Optimal</span>
-                        </div>
-                        <div className="h-1 bg-border rounded-full overflow-hidden">
-                          <div className="h-full bg-secondary" style={{ width: "85%" }} />
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="bg-black/30 border border-border/20 p-2 rounded-lg text-zinc-400 text-[9px] leading-relaxed text-left">
-                      <span className="text-primary font-bold">Coach:</span>{" "}
-                      {"Try avoiding 'like' or 'basically'. Speak slowly."}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="absolute -inset-px bg-gradient-to-r from-primary/5 to-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity blur-xl rounded-3xl -z-10 pointer-events-none" />
-              </SpotlightCard>
+              <InteractiveDashboardPanel />
             </div>
 
             {/* Content Right */}
@@ -137,12 +80,12 @@ export default function FeaturedWork() {
               {/* Metrics */}
               <div className="grid grid-cols-3 gap-4 border-y border-border/30 py-4 font-mono">
                 {projectsData[0].metrics.map((metric, idx) => (
-                  <div key={idx}>
-                    <span className={`text-xl font-bold block ${idx === 0 ? "text-foreground" : idx === 1 ? "text-primary" : "text-secondary"}`}>
-                      {metric.value}
-                    </span>
-                    <span className="text-[10px] text-muted-foreground uppercase tracking-wider">{metric.label}</span>
-                  </div>
+                  <AnimatedMetric
+                    key={idx}
+                    value={metric.value}
+                    label={metric.label}
+                    index={idx}
+                  />
                 ))}
               </div>
 
@@ -155,30 +98,42 @@ export default function FeaturedWork() {
 
               {/* Links Buttons */}
               <div className="flex flex-wrap items-center gap-4 pt-2">
-                <a
-                  href={projectsData[0].demoLink}
+                <MagneticButton>
+                  <motion.a
+                    href="https://mockmate-ai-ten.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative inline-flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-md shadow-primary/20 hover:shadow-[0_0_20px_rgba(99,102,241,0.5)] cursor-pointer group"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    <span>Live Demo</span>
+                    <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </motion.a>
+                </MagneticButton>
+
+                <motion.a
+                  href="https://github.com/Uzaif7767/mockmate-ai"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-xl text-sm font-semibold transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md shadow-primary/20 cursor-pointer"
+                  className="relative inline-flex items-center gap-2 bg-muted/60 text-muted-foreground border border-border px-5 py-2.5 rounded-xl text-sm font-semibold hover:text-foreground cursor-pointer group overflow-hidden"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                 >
-                  <span>Live Demo</span>
-                  <ExternalLink className="h-4 w-4" />
-                </a>
-                <a
-                  href={projectsData[0].githubLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-muted text-muted-foreground border border-border px-5 py-2.5 rounded-xl text-sm font-semibold transition-all hover:bg-accent hover:text-foreground cursor-pointer"
-                >
-                  <Github className="h-4 w-4" />
+                  <span className="absolute inset-0 border border-transparent group-hover:border-primary/40 rounded-xl transition-all duration-300 pointer-events-none" />
+                  <span className="absolute inset-0 bg-gradient-to-r from-primary/5 to-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                  
+                  <Github className="h-4 w-4 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" />
                   <span>Source Code</span>
-                </a>
-                <Link
-                  href={projectsData[0].caseStudyLink}
-                  className="text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors py-2 px-1 cursor-pointer"
+                </motion.a>
+
+                <button
+                  onClick={() => setIsCaseStudyOpen(true)}
+                  className="relative overflow-hidden text-sm font-semibold text-zinc-400 hover:text-foreground transition-all duration-300 py-2.5 px-4 rounded-xl border border-transparent hover:border-border/30 hover:bg-muted/30 cursor-pointer group"
                 >
-                  Case Study
-                </Link>
+                  <span className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.06)_0%,transparent_100%)] pointer-events-none" />
+                  <span>Case Study</span>
+                </button>
               </div>
             </div>
 
@@ -210,12 +165,12 @@ export default function FeaturedWork() {
               {/* Metrics */}
               <div className="grid grid-cols-3 gap-4 border-y border-border/30 py-4 font-mono">
                 {projectsData[1].metrics.map((metric, idx) => (
-                  <div key={idx}>
-                    <span className={`text-xl font-bold block ${idx === 0 ? "text-foreground" : idx === 1 ? "text-secondary" : "text-primary"}`}>
-                      {metric.value}
-                    </span>
-                    <span className="text-[10px] text-muted-foreground uppercase tracking-wider">{metric.label}</span>
-                  </div>
+                  <AnimatedContentMetric
+                    key={idx}
+                    value={metric.value}
+                    label={metric.label}
+                    index={idx}
+                  />
                 ))}
               </div>
 
@@ -228,74 +183,55 @@ export default function FeaturedWork() {
 
               {/* Links Buttons */}
               <div className="flex flex-wrap items-center gap-4 pt-2">
-                <a
-                  href={projectsData[1].demoLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-xl text-sm font-semibold transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md shadow-primary/20 cursor-pointer"
-                >
-                  <span>Live Demo</span>
-                  <ExternalLink className="h-4 w-4" />
-                </a>
-                <a
+                <MagneticButton>
+                  <motion.a
+                    href={projectsData[1].demoLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative inline-flex items-center gap-2 bg-secondary text-secondary-foreground px-5 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-md shadow-secondary/20 hover:shadow-[0_0_25px_rgba(6,182,212,0.65)] hover:bg-secondary/90 cursor-pointer group"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    <span>Live Demo</span>
+                    <ExternalLink className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                  </motion.a>
+                </MagneticButton>
+
+                <motion.a
                   href={projectsData[1].githubLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-muted text-muted-foreground border border-border px-5 py-2.5 rounded-xl text-sm font-semibold transition-all hover:bg-accent hover:text-foreground cursor-pointer"
+                  className="relative inline-flex items-center gap-2 bg-muted/60 text-muted-foreground border border-border/80 px-5 py-2.5 rounded-xl text-sm font-semibold hover:text-foreground cursor-pointer group overflow-hidden transition-all duration-300 hover:shadow-[0_0_15px_rgba(6,182,212,0.2)]"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                 >
-                  <Github className="h-4 w-4" />
+                  <span className="absolute inset-0 border border-transparent group-hover:border-secondary/60 rounded-xl transition-all duration-300 pointer-events-none" />
+                  <span className="absolute inset-0 bg-gradient-to-r from-secondary/5 to-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                  
+                  <Github className="h-4 w-4 transition-all duration-300 group-hover:scale-120 group-hover:rotate-12 group-hover:-translate-y-0.5 group-hover:text-secondary" />
                   <span>Source Code</span>
-                </a>
-                <Link
-                  href={projectsData[1].caseStudyLink}
-                  className="text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors py-2 px-1 cursor-pointer"
+                </motion.a>
+
+                <button
+                  ref={caseStudyBtnRef}
+                  onMouseMove={handleSpotlightMouseMove}
+                  onClick={() => setIsContentCaseStudyOpen(true)}
+                  className="relative overflow-hidden text-sm font-semibold text-zinc-400 hover:text-foreground transition-all duration-300 py-2.5 px-4 rounded-xl border border-border/20 hover:border-secondary/30 bg-muted/20 hover:bg-muted/40 cursor-pointer group"
                 >
-                  Case Study
-                </Link>
+                  <span 
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" 
+                    style={{
+                      background: `radial-gradient(40px circle at ${spotlightX}px ${spotlightY}px, rgba(6, 182, 212, 0.15), transparent 100%)`
+                    }}
+                  />
+                  <span>Case Study</span>
+                </button>
               </div>
             </div>
 
             {/* Visual Mockup Right */}
             <div className="lg:col-span-6 flex items-center justify-center w-full order-1 lg:order-2">
-              <SpotlightCard className="w-full flex flex-col p-6 shadow-2xl relative">
-                <div className="flex items-center justify-between border-b border-border/30 pb-3 mb-4 select-none">
-                  <div className="flex gap-2">
-                    <div className="h-2.5 w-2.5 rounded-full bg-[#ff5f56]" />
-                    <div className="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]" />
-                    <div className="h-2.5 w-2.5 rounded-full bg-[#27c93f]" />
-                  </div>
-                  <span className="text-[11px] font-mono text-muted-foreground">ai_workspace.env</span>
-                  <Code2 className="h-3.5 w-3.5 text-zinc-500" />
-                </div>
-
-                <div className="space-y-4 font-mono text-[10px] sm:text-xs text-left">
-                  <div className="p-3.5 rounded-xl bg-black/60 border border-border/30 text-zinc-300">
-                    <span className="text-secondary font-bold">Prompt:</span>{" "}
-                    <span>{"Create code visual background gradients..."}</span>
-                  </div>
-                  
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div className="sm:col-span-2 p-3.5 rounded-xl bg-muted/40 border border-border/20 space-y-2 text-[10px] leading-relaxed text-zinc-400 overflow-hidden">
-                      <div className="flex items-center justify-between text-zinc-500 border-b border-border/10 pb-1 mb-1">
-                        <span>Output Editor</span>
-                        <span className="text-emerald-500">streaming...</span>
-                      </div>
-                      <div className="text-zinc-200 font-bold">{"### Cyber Grid Style"}</div>
-                      <div>{"Add smooth linear gradients mapped in 3D rotation panels."}</div>
-                      <div className="w-1.5 h-3.5 bg-primary inline-block animate-pulse" />
-                    </div>
-
-                    <div className="rounded-xl border border-border/20 relative overflow-hidden flex items-center justify-center bg-black/40 aspect-[4/3] sm:aspect-auto">
-                      <div className="absolute inset-0 bg-radial-gradient from-primary/30 via-secondary/15 to-transparent blur-md animate-pulse-slow" />
-                      <div className="h-10 w-10 rounded-full border border-secondary/30 flex items-center justify-center animate-spin-slow relative z-10">
-                        <Sparkles className="h-4 w-4 text-secondary" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="absolute -inset-px bg-gradient-to-r from-secondary/5 to-primary/5 opacity-0 group-hover:opacity-100 transition-opacity blur-xl rounded-3xl -z-10 pointer-events-none" />
-              </SpotlightCard>
+              <InteractiveWorkspacePanel />
             </div>
 
           </motion.div>
@@ -329,12 +265,12 @@ export default function FeaturedWork() {
                   {/* Metrics */}
                   <div className="grid grid-cols-3 gap-4 border-y border-border/30 py-4 font-mono">
                     {projectsData[2].metrics.map((metric, idx) => (
-                      <div key={idx}>
-                        <span className={`text-xl font-bold block ${idx === 0 ? "text-foreground" : idx === 1 ? "text-primary" : "text-secondary"}`}>
-                          {metric.value}
-                        </span>
-                        <span className="text-[10px] text-muted-foreground uppercase tracking-wider">{metric.label}</span>
-                      </div>
+                      <AnimatedPrepPilotMetric
+                        key={idx}
+                        value={metric.value}
+                        label={metric.label}
+                        index={idx}
+                      />
                     ))}
                   </div>
 
@@ -365,72 +301,18 @@ export default function FeaturedWork() {
                       <Github className="h-4 w-4" />
                       <span>Source Code</span>
                     </a>
-                    <Link
-                      href={projectsData[2].caseStudyLink}
+                    <button
+                      onClick={() => setIsPrepPilotCaseStudyOpen(true)}
                       className="text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors py-2 px-1 cursor-pointer"
                     >
                       Case Study
-                    </Link>
+                    </button>
                   </div>
                 </div>
 
-                {/* Topographic Visual Column */}
+                {/* Visual Dashboard Column */}
                 <div className="lg:col-span-7 flex flex-col gap-4 w-full">
-                  <div className="rounded-2xl bg-black/45 border border-border/30 p-5 flex flex-col justify-between aspect-[16/10] relative overflow-hidden group/map select-none">
-                    <div className="flex items-center justify-between border-b border-border/20 pb-2.5 mb-3 font-mono text-[10px] text-zinc-400 relative z-10">
-                      <div className="flex items-center gap-1.5">
-                        <Compass className="h-3.5 w-3.5 text-primary animate-spin-slow" />
-                        <span>topographical_mapper_in_01</span>
-                      </div>
-                      <span className="text-secondary">Ladakh Sector active</span>
-                    </div>
-
-                    <div className="absolute inset-0 opacity-15 pointer-events-none select-none">
-                      <svg className="w-full h-full stroke-primary/30 fill-none" viewBox="0 0 500 300">
-                        <path d="M 10,120 Q 150,40 300,120 T 490,120" strokeWidth="1" />
-                        <path d="M 10,180 Q 150,100 300,180 T 490,180" strokeWidth="1.5" />
-                        <path d="M 10,240 Q 150,160 300,240 T 490,240" strokeWidth="1" />
-                        <circle cx="120" cy="80" r="40" strokeWidth="0.5" strokeDasharray="3 3" />
-                        <circle cx="350" cy="180" r="60" strokeWidth="0.5" strokeDasharray="3 3" />
-                      </svg>
-                    </div>
-
-                    <div className="absolute top-[28%] left-[23%] flex flex-col items-center z-10 pointer-events-auto">
-                      <div className="relative flex h-3 w-3 items-center justify-center cursor-pointer">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
-                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary" />
-                      </div>
-                      <div className="mt-1 px-2 py-0.5 rounded bg-muted/95 border border-border text-[8px] font-mono font-semibold">
-                        Leh
-                      </div>
-                    </div>
-
-                    <div className="absolute top-[55%] left-[68%] flex flex-col items-center z-10 pointer-events-auto">
-                      <div className="relative flex h-3 w-3 items-center justify-center cursor-pointer">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75" />
-                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary" />
-                      </div>
-                      <div className="mt-1 px-2 py-0.5 rounded bg-muted/95 border border-border text-[8px] font-mono font-semibold">
-                        Munnar
-                      </div>
-                    </div>
-
-                    <div className="flex grid grid-cols-2 gap-4 mt-auto relative z-10 select-none">
-                      <div className="p-3 rounded-xl bg-black/60 border border-border/20 font-mono text-[9px] sm:text-[10px] space-y-1 text-left">
-                        <span className="text-zinc-500 block uppercase tracking-wider">Sector Elevation</span>
-                        <span className="text-zinc-200 font-bold block">4,200 meters</span>
-                        <div className="h-1 bg-border rounded-full overflow-hidden mt-1.5">
-                          <div className="h-full bg-primary" style={{ width: "70%" }} />
-                        </div>
-                      </div>
-
-                      <div className="p-3 rounded-xl bg-black/60 border border-border/20 font-mono text-[9px] sm:text-[10px] space-y-1 text-left">
-                        <span className="text-zinc-500 block uppercase tracking-wider">Current Forecast</span>
-                        <span className="text-emerald-400 font-bold block">Clear // -2°C</span>
-                        <span className="text-[8px] text-zinc-500 block">Wind Direction: NNE 14km/h</span>
-                      </div>
-                    </div>
-                  </div>
+                  <InteractivePrepPilotPanel />
                 </div>
 
               </div>
@@ -440,6 +322,9 @@ export default function FeaturedWork() {
         </div>
 
       </div>
+      <CaseStudyModal isOpen={isCaseStudyOpen} onClose={() => setIsCaseStudyOpen(false)} />
+      <ContentCaseStudyModal isOpen={isContentCaseStudyOpen} onClose={() => setIsContentCaseStudyOpen(false)} />
+      <PrepPilotCaseStudyModal isOpen={isPrepPilotCaseStudyOpen} onClose={() => setIsPrepPilotCaseStudyOpen(false)} />
     </section>
   );
 }

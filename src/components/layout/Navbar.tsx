@@ -18,10 +18,19 @@ export default function Navbar() {
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
+  const handleResumeClick = () => {
+    fetch("/resume.pdf", { method: "HEAD" }).then((res) => {
+      if (!res.ok) {
+        console.warn("Resume file (public/resume.pdf) is missing. Please ensure it is uploaded to the public directory.");
+      }
+    }).catch(() => {
+      console.warn("Resume file (public/resume.pdf) check failed.");
+    });
+  };
+
   const navLinks = [
     { label: "Home", href: "#home" },
     { label: "About", href: "#about" },
-    { label: "Skills", href: "#skills" },
     { label: "Projects", href: "#projects" },
     { label: "Contact", href: "#contact" }
   ];
@@ -37,7 +46,7 @@ export default function Navbar() {
               <Terminal className="h-5 w-5" />
             </div>
             <span className="font-display font-bold text-lg tracking-tight bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              dev.portfolio
+              Uzaif.dev
             </span>
           </Link>
 
@@ -72,9 +81,10 @@ export default function Navbar() {
               <div className="h-10 w-10 rounded-xl bg-muted border border-border/40 animate-pulse" />
             )}
             <a
-              href="https://github.com"
+              href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={handleResumeClick}
               className="px-4 py-2 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90 rounded-xl transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md shadow-primary/20"
             >
               Resume
@@ -132,9 +142,10 @@ export default function Navbar() {
               <div className="h-px bg-border/40 my-3" />
               <div className="px-4 pt-1">
                 <a
-                  href="https://github.com"
+                  href="/resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={handleResumeClick}
                   className="block w-full text-center py-3 rounded-xl bg-primary text-primary-foreground font-semibold hover:bg-primary/95 transition-all shadow-md shadow-primary/25"
                 >
                   Resume
